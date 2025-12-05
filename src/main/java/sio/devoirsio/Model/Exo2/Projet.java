@@ -27,8 +27,14 @@ public class Projet
     // Un projet est terminé si toutes ses tâches sont terminées
     public boolean projetTermine()
     {
-
-        return true;
+        boolean statut = false;
+        for(Tache tache : lesTaches){
+            if(tache.isEstTerminee()){
+                statut = true;
+            }
+            statut = false;
+        }
+        return statut;
     }
 
     // Cette méthode permet de déterminer le taux (en pourcentage)
@@ -36,9 +42,15 @@ public class Projet
     // Pour le calculer on détermine le nombre de tâches terminées
     // par rapport au nombre de tâches total
     // Le pourcentage sera arrondi à 2 chiffres après la virgule
-    public double avancementProjet()
-    {
-
-        return 0;
+    public double avancementProjet() {
+        int nbTachesTerminees = 0;
+        double taux = 0;
+        for (Tache tache : lesTaches) {
+            if (tache.isEstTerminee()) {
+                nbTachesTerminees++;
+            }
+            taux = (lesTaches.size() - nbTachesTerminees)*100;
+        }
+        return taux;
     }
 }
