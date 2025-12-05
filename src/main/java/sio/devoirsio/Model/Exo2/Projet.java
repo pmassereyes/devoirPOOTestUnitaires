@@ -2,8 +2,7 @@ package sio.devoirsio.Model.Exo2;
 
 import java.util.ArrayList;
 
-public class Projet
-{
+public class Projet {
     private int idProjet;
     private String nomProjet;
     private ArrayList<Tache> lesTaches;
@@ -18,18 +17,16 @@ public class Projet
         return lesTaches;
     }
 
-    public void ajouterUneTache(Tache tache)
-    {
+    public void ajouterUneTache(Tache tache) {
         lesTaches.add(tache);
     }
 
     // Cette méthode permet de savoir si le projet est terminé ou pas
     // Un projet est terminé si toutes ses tâches sont terminées
-    public boolean projetTermine()
-    {
+    public boolean projetTermine() {
         boolean statut = false;
-        for(Tache tache : lesTaches){
-            if(tache.isEstTerminee()){
+        for (Tache tache : lesTaches) {
+            if (tache.isEstTerminee()) {
                 statut = true;
             }
             statut = false;
@@ -43,14 +40,18 @@ public class Projet
     // par rapport au nombre de tâches total
     // Le pourcentage sera arrondi à 2 chiffres après la virgule
     public double avancementProjet() {
+        if (lesTaches.isEmpty()) {
+            return 0.0;
+        }
         int nbTachesTerminees = 0;
-        double taux = 0;
         for (Tache tache : lesTaches) {
             if (tache.isEstTerminee()) {
                 nbTachesTerminees++;
             }
-            taux = (lesTaches.size() - nbTachesTerminees)*100;
         }
+        double taux = ((double) nbTachesTerminees / lesTaches.size()) * 100;
+        taux = Math.round(taux * 100.0) / 100.0;
+
         return taux;
     }
 }
